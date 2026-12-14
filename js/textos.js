@@ -1,0 +1,231 @@
+// Textos por defecto de la web pública (ES / EN).
+// Los administradores pueden cambiarlos desde el modo edición; los cambios
+// se guardan en el servidor y aquí quedan los originales.
+// Lo que va entre llaves, como {puntos}, lo rellena la web: no lo borres.
+export const TEXTOS = {
+  'web.titulo': { es: 'Team NEXUS · Concurso de los directos de Kyonax 🐉', en: 'Team NEXUS · Kyonax live-stream contest 🐉' },
+  'web.saltar': { es: 'Saltar al contenido', en: 'Skip to content' },
+  'web.idioma': { es: 'Idioma', en: 'Language' },
+  'web.menu': { es: 'Secciones', en: 'Sections' },
+
+  'nav.inicio': { es: 'Inicio', en: 'Home' },
+  'nav.ranking': { es: 'Ranking', en: 'Ranking' },
+  'nav.juegos': { es: 'Juegos', en: 'Games' },
+  'nav.invita': { es: 'Invita', en: 'Invite' },
+
+  'aviso.sin_servidor': {
+    es: 'La web aún no está conectada al servidor: puedes jugar, pero los puntos todavía no se guardan.',
+    en: "The site isn't connected to the server yet: you can play, but points aren't saved yet.",
+  },
+  'aviso.sin_conexion': {
+    es: 'No pudimos conectar con el servidor. Lo que ves puede no estar al día.',
+    en: "We couldn't reach the server. What you see may be out of date.",
+  },
+
+  'inicio.titulo': { es: 'Team NEXUS', en: 'Team NEXUS' },
+  'inicio.subtitulo': { es: 'La comunidad de los directos de Kyonax 🐉', en: "The community of Kyonax's live streams 🐉" },
+  'inicio.lema': {
+    es: 'Apoya en los directos, juega e invita a tu gente. Quien más puntos sume al final del concurso se lleva el premio sorpresa.',
+    en: 'Support the lives, play and invite your people. Whoever has the most points when the contest ends wins the surprise prize.',
+  },
+  'inicio.jugar': { es: 'Jugar ahora', en: 'Play now' },
+  'inicio.ver_ranking': { es: 'Ver ranking', en: 'See ranking' },
+
+  'concurso.titulo': { es: 'Concurso', en: 'Contest' },
+  'concurso.sin': { es: 'Aún no hay concurso. ¡Vuelve pronto!', en: 'No contest yet. Check back soon!' },
+  'concurso.empieza': { es: 'Empieza en', en: 'Starts in' },
+  'concurso.termina': { es: 'Termina en', en: 'Ends in' },
+  'concurso.terminado': { es: 'Concurso terminado', en: 'Contest over' },
+  'concurso.terminado_texto': {
+    es: '¡Gracias por participar! Mira el ranking final.',
+    en: 'Thanks for taking part! See the final ranking.',
+  },
+  'concurso.fechas': { es: 'Del {inicio} al {fin} (hora de Colombia)', en: 'From {inicio} to {fin} (Colombia time)' },
+  'tiempo.dias': { es: 'días', en: 'days' },
+  'tiempo.horas': { es: 'horas', en: 'hours' },
+  'tiempo.minutos': { es: 'min', en: 'min' },
+  'tiempo.segundos': { es: 'seg', en: 'sec' },
+
+  'puntos.titulo': { es: 'Cómo ganar puntos', en: 'How to earn points' },
+  'puntos.directos_t': { es: 'En los directos', en: 'In the lives' },
+  'puntos.directos': {
+    es: 'Comenta, comparte y manda regalos en los directos de Kyonax. Los regalos son lo que más suma.',
+    en: "Comment, share and send gifts in Kyonax's lives. Gifts score the most.",
+  },
+  'puntos.juegos_t': { es: 'Jugando aquí', en: 'Playing here' },
+  'puntos.juegos_100': {
+    es: 'Cada partida suma tu puntuación sin los dos últimos ceros ({ejemplo} → {resultado}). Además ganas {porMinuto} puntos por cada minuto jugado. Sin límites.',
+    en: 'Each game adds your score without the last two zeros ({ejemplo} → {resultado}). You also get {porMinuto} points for every minute played. No limits.',
+  },
+  'puntos.juegos_div': {
+    es: 'Cada partida suma tu puntuación dividida entre {divisor} ({ejemplo} → {resultado}). Además ganas {porMinuto} puntos por cada minuto jugado. Sin límites.',
+    en: 'Each game adds your score divided by {divisor} ({ejemplo} → {resultado}). You also get {porMinuto} points for every minute played. No limits.',
+  },
+  'puntos.invita_t': { es: 'Invitando', en: 'Inviting' },
+  'puntos.invita': {
+    es: 'Si alguien llega de tu parte, tú ganas {invita} puntos y esa persona gana {invitado}.',
+    en: 'If someone joins through you, you get {invita} points and they get {invitado}.',
+  },
+  'premio.titulo': { es: 'Premio sorpresa 🎁', en: 'Surprise prize 🎁' },
+  'premio.texto': {
+    es: 'Al final del concurso gana quien tenga más puntos. El premio es sorpresa: ¡no te lo pierdas!',
+    en: "When the contest ends, whoever has the most points wins. The prize is a surprise: don't miss it!",
+  },
+  'directos.titulo': { es: 'Directos todos los días', en: 'Live every day' },
+  'directos.horario': {
+    es: '10:00 a. m. – 12:00 p. m. y 9:00 p. m. – 12:00 a. m. (hora de Colombia)',
+    en: '10:00 AM – 12:00 PM and 9:00 PM – 12:00 AM (Colombia time)',
+  },
+  'directos.boton': { es: 'Ver a Kyonax en TikTok', en: 'Watch Kyonax on TikTok' },
+
+  'ranking.titulo': { es: 'Ranking', en: 'Ranking' },
+  'ranking.final': { es: 'Ranking final', en: 'Final ranking' },
+  'ranking.buscar': { es: 'Busca un @ o un nombre', en: 'Search an @ or a name' },
+  'ranking.cargando': { es: 'Cargando…', en: 'Loading…' },
+  'ranking.vacio': { es: 'Todavía no hay puntos en este concurso. ¡Sé el primero!', en: 'No points yet in this contest. Be the first!' },
+  'ranking.no_encontrado': {
+    es: 'No encontramos «{q}». Si acabas de jugar, espera un minuto y vuelve a buscar.',
+    en: 'We couldn\'t find "{q}". If you just played, wait a minute and search again.',
+  },
+  'ranking.error': { es: 'No se pudo cargar el ranking.', en: "Couldn't load the ranking." },
+  'ranking.reintentar': { es: 'Reintentar', en: 'Retry' },
+  'ranking.col_jugador': { es: 'Jugador', en: 'Player' },
+  'ranking.col_puntos': { es: 'Puntos', en: 'Points' },
+  'ranking.puesto': { es: 'Puesto {puesto} de {total}', en: 'Rank {puesto} of {total}' },
+  'ranking.puntos': { es: 'puntos', en: 'points' },
+  'ranking.juegos': { es: 'Juegos', en: 'Games' },
+  'ranking.directos': { es: 'Directos', en: 'Lives' },
+  'ranking.referidos': { es: 'Invitaciones', en: 'Invites' },
+  'ranking.ajustes': { es: 'Ajustes', en: 'Adjustments' },
+  'ranking.invitados': { es: 'Personas invitadas', en: 'People invited' },
+  'ranking.tu': { es: 'Tú', en: 'You' },
+  'ranking.actualizado': { es: 'Actualizado a las {hora}', en: 'Updated at {hora}' },
+
+  'juegos.titulo': { es: 'Juegos', en: 'Games' },
+  'juegos.intro': {
+    es: 'Juega con tu @ de TikTok: cada partida y cada minuto suman a tu total. Sin límites.',
+    en: 'Play with your TikTok @: every game and every minute adds to your total. No limits.',
+  },
+  'juegos.jugar': { es: 'Jugar', en: 'Play' },
+  'j.regalos.nombre': { es: 'Atrapa los regalos', en: 'Catch the gifts' },
+  'j.regalos.desc': {
+    es: 'Mueve el cofre y atrapa los regalos que caen. Cuidado con las bombas.',
+    en: 'Move the chest and catch the falling gifts. Watch out for bombs.',
+  },
+  'j.regalos.como': {
+    es: 'Arrastra el dedo o usa las flechas. 🎁 +100 (encadena para multiplicar hasta ×5), 💎 +500, 💣 −500 y pierdes el combo. Dura 45 segundos.',
+    en: 'Drag your finger or use the arrow keys. 🎁 +100 (chain them to multiply up to ×5), 💎 +500, 💣 −500 and you lose the combo. Lasts 45 seconds.',
+  },
+  'j.memoria.nombre': { es: 'Memoria', en: 'Memory' },
+  'j.memoria.desc': { es: 'Encuentra las parejas antes de que se acabe el tiempo.', en: 'Find all the pairs before time runs out.' },
+  'j.memoria.como': {
+    es: 'Toca dos cartas para darles la vuelta. Cada pareja suma 1.000 (más si encadenas aciertos) y al terminar cada segundo que sobre vale 100. Tienes 60 segundos.',
+    en: 'Tap two cards to flip them. Each pair is worth 1,000 (more if you chain matches) and every second left at the end is worth 100. You have 60 seconds.',
+  },
+  'j.dragon.nombre': { es: 'Esquiva al dragón', en: 'Dodge the dragon' },
+  'j.dragon.desc': {
+    es: 'Esquiva el fuego del dragón y recoge monedas. Cuanto más aguantes, más sumas.',
+    en: "Dodge the dragon's fire and grab coins. The longer you last, the more you score.",
+  },
+  'j.dragon.como': {
+    es: 'Arrastra el dedo o usa las flechas. Cada segundo vivo suma 100 y cada 🪙 suma 500. Si te toca una bola de fuego, se acaba.',
+    en: 'Drag your finger or use the arrow keys. Every second alive is worth 100 and every 🪙 is worth 500. One fireball hit and it\'s over.',
+  },
+  'j.reflejos.nombre': { es: 'Reflejos', en: 'Reflexes' },
+  'j.reflejos.desc': { es: 'Toca los dragones en cuanto aparezcan. No toques las bombas.', en: "Tap the dragons as soon as they appear. Don't tap the bombs." },
+  'j.reflejos.como': {
+    es: 'Toca cada 🐉 lo antes posible: rapidísimo +500, rápido +300, a tiempo +100. Tocar una 💣 resta 500. Dura 30 segundos.',
+    en: 'Tap each 🐉 as fast as you can: lightning +500, fast +300, in time +100. Tapping a 💣 costs 500. Lasts 30 seconds.',
+  },
+
+  'invita.titulo': { es: 'Invita y gana', en: 'Invite and win' },
+  'invita.intro': {
+    es: '¿Llegaste de parte de alguien? Escribe tu @ y el de esa persona: los dos ganan puntos.',
+    en: 'Did someone invite you? Enter your @ and theirs: you both earn points.',
+  },
+  'invita.tu_usuario': { es: 'Tu @ de TikTok', en: 'Your TikTok @' },
+  'invita.su_usuario': { es: '@ de quien te invitó', en: '@ of who invited you' },
+  'invita.nombre': { es: 'Tu nombre (opcional)', en: 'Your name (optional)' },
+  'invita.enviar': { es: 'Registrar invitación', en: 'Register invite' },
+  'invita.enviando': { es: 'Registrando…', en: 'Registering…' },
+  'invita.ok': {
+    es: '¡Listo! Tú ganaste {invitado} puntos y @{por} ganó {invita}.',
+    en: 'Done! You got {invitado} points and @{por} got {invita}.',
+  },
+  'invita.reglas': {
+    es: 'Cada @ solo puede ser invitado una vez y nadie puede invitarse a sí mismo.',
+    en: 'Each @ can only be invited once, and nobody can invite themselves.',
+  },
+  'invita.compartir_titulo': { es: 'Tu enlace para invitar', en: 'Your invite link' },
+  'invita.compartir_intro': {
+    es: 'Escribe tu @ y comparte el enlace: quien entre por él ya tendrá tu @ puesto.',
+    en: 'Enter your @ and share the link: whoever opens it will have your @ filled in.',
+  },
+  'invita.tu_arroba': { es: 'Tu @', en: 'Your @' },
+  'invita.copiar': { es: 'Copiar enlace', en: 'Copy link' },
+  'invita.copiado': { es: '¡Enlace copiado!', en: 'Link copied!' },
+  'invita.compartir': { es: 'Compartir', en: 'Share' },
+  'invita.mensaje': {
+    es: '¡Únete al Team NEXUS de Kyonax 🐉! Juega, suma puntos y gana un premio sorpresa:',
+    en: "Join Kyonax's Team NEXUS 🐉! Play, earn points and win a surprise prize:",
+  },
+
+  'error.usuario_invalido': {
+    es: 'Ese @ no es válido: usa de 2 a 24 letras, números, puntos o guiones bajos.',
+    en: "That @ isn't valid: use 2 to 24 letters, numbers, dots or underscores.",
+  },
+  'error.mismo_usuario': { es: 'No puedes invitarte a ti mismo.', en: "You can't invite yourself." },
+  'error.ronda_inactiva': { es: 'Ahora mismo no hay un concurso activo.', en: "There's no active contest right now." },
+  'error.ya_invitado': { es: 'Ese @ ya está registrado como invitado.', en: 'That @ is already registered as invited.' },
+  'error.bloqueado': { es: 'Ese @ no puede participar en el concurso.', en: "That @ can't take part in the contest." },
+  'error.sin_servidor': { es: 'La web aún no está conectada al servidor.', en: "The site isn't connected to the server yet." },
+  'error.sin_conexion': { es: 'No hay conexión con el servidor. Inténtalo otra vez.', en: "Can't reach the server. Try again." },
+  'error.general': { es: 'Algo salió mal. Inténtalo otra vez.', en: 'Something went wrong. Try again.' },
+
+  'pie.texto': {
+    es: 'Team NEXUS · la comunidad de los directos de Kyonax 🐉 TNX, hecha en colaboración.',
+    en: "Team NEXUS · the community of Kyonax 🐉 TNX's live streams, built together.",
+  },
+  'pie.admin': { es: 'Administración', en: 'Admin' },
+
+  'juego.volver': { es: '← Volver', en: '← Back' },
+  'juego.no_existe': { es: 'Ese juego no existe.', en: "That game doesn't exist." },
+  'juego.pedir_usuario': {
+    es: 'Escribe tu @ de TikTok para que tus puntos se sumen.',
+    en: 'Enter your TikTok @ so your points add up.',
+  },
+  'juego.tu_usuario': { es: 'Tu @ de TikTok', en: 'Your TikTok @' },
+  'juego.empezar': { es: 'Empezar', en: 'Start' },
+  'juego.practicar': { es: 'Jugar sin sumar puntos', en: 'Play without points' },
+  'juego.cambiar': { es: 'Cambiar', en: 'Change' },
+  'juego.jugando_como': { es: 'Juegas como @{usuario}', en: 'Playing as @{usuario}' },
+  'juego.practica': { es: 'Modo práctica: no suma puntos', en: 'Practice mode: no points' },
+  'juego.conectando': { es: 'Conectando…', en: 'Connecting…' },
+  'juego.puntuacion': { es: 'Puntuación', en: 'Score' },
+  'juego.tiempo': { es: 'Tiempo', en: 'Time' },
+  'juego.combo': { es: 'Combo', en: 'Combo' },
+  'juego.listo': { es: '¿Listo?', en: 'Ready?' },
+  'juego.jugar': { es: 'Jugar', en: 'Play' },
+  'juego.otra': { es: 'Jugar otra vez', en: 'Play again' },
+  'juego.fin': { es: '¡Fin de la partida!', en: 'Game over!' },
+  'juego.resultado': { es: 'Puntuación: {puntuacion}', en: 'Score: {puntuacion}' },
+  'juego.guardando': { es: 'Guardando puntos…', en: 'Saving points…' },
+  'juego.ganaste': { es: '+{puntos} puntos para @{usuario}', en: '+{puntos} points for @{usuario}' },
+  'juego.sesion': {
+    es: 'En esta visita: {partidas} partidas · {minutos} min · {puntos} puntos',
+    en: 'This visit: {partidas} games · {minutos} min · {puntos} points',
+  },
+  'juego.sin_ronda': { es: 'Ahora no hay un concurso activo: puedes jugar, pero no suma puntos.', en: "There's no active contest now: you can play, but it won't add points." },
+  'juego.ronda_proxima': { es: 'El concurso aún no ha empezado: puedes practicar, pero todavía no suma puntos.', en: "The contest hasn't started yet: you can practice, but it won't add points yet." },
+  'juego.ronda_terminada': { es: 'El concurso ya terminó: puedes jugar, pero no suma puntos.', en: 'The contest is over: you can play, but it won\'t add points.' },
+  'juego.bloqueado': { es: 'Este @ no puede sumar puntos.', en: "This @ can't earn points." },
+  'juego.sin_servidor': { es: 'La web aún no está conectada al servidor: esta partida no suma puntos.', en: "The site isn't connected to the server yet: this game won't add points." },
+  'juego.sin_conexion': { es: 'Sin conexión con el servidor: esta partida no suma puntos.', en: "Can't reach the server: this game won't add points." },
+  'juego.error_guardar': { es: 'No se pudieron guardar los puntos de esta partida.', en: "Couldn't save this game's points." },
+  'juego.imposible': { es: 'Esa puntuación no parece posible y no se sumó.', en: "That score doesn't look possible, so it wasn't counted." },
+  'juego.sesion_cerrada': {
+    es: 'Abriste un juego en otra pestaña o dispositivo: aquí ya no suma. Recarga para seguir sumando aquí.',
+    en: 'You opened a game in another tab or device, so this one no longer counts. Reload to keep earning here.',
+  },
+  'juego.ronda_fin_aviso': { es: 'El concurso terminó: esta partida ya no suma.', en: "The contest ended: this game doesn't count anymore." },
+};

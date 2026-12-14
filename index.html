@@ -1,30 +1,209 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi web</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-t-titulo="web.titulo">Team NEXUS · Concurso de los directos de Kyonax 🐉</title>
+  <meta name="description" content="Team NEXUS: la comunidad de los directos de Kyonax 🐉. Juega, invita y suma puntos para ganar el premio sorpresa.">
+  <meta name="theme-color" content="#0b0a09">
+  <meta property="og:title" content="Team NEXUS 🐉">
+  <meta property="og:description" content="Juega, invita y suma puntos en el concurso de los directos de Kyonax.">
+  <meta property="og:image" content="https://jacavoch.github.io/mi-web/img/logo-180.png">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/inicio.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Mi web</h1>
-    <p>Hecha entre todos. Edita este archivo para cambiarla.</p>
+  <a class="saltar" href="#contenido" data-t="web.saltar">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio">
+      <img data-img="logo" src="img/logo.svg" alt="" width="40" height="40">
+      <span class="marca-nombre">Team <b>NEXUS</b></span>
+    </a>
+    <nav class="pestanas" data-t-aria="web.menu" aria-label="Secciones">
+      <a href="#inicio" data-pestana="inicio"><span class="pestana-ico" aria-hidden="true">🏠</span><span data-t="nav.inicio">Inicio</span></a>
+      <a href="#ranking" data-pestana="ranking"><span class="pestana-ico" aria-hidden="true">🏆</span><span data-t="nav.ranking">Ranking</span></a>
+      <a href="#juegos" data-pestana="juegos"><span class="pestana-ico" aria-hidden="true">🎮</span><span data-t="nav.juegos">Juegos</span></a>
+      <a href="#invita" data-pestana="invita"><span class="pestana-ico" aria-hidden="true">🤝</span><span data-t="nav.invita">Invita</span></a>
+    </nav>
+    <div class="idiomas" role="group" data-t-aria="web.idioma" aria-label="Idioma">
+      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
-  <main>
-    <section class="tarjeta">
-      <h2>Bienvenido</h2>
-      <p>Esta página vive en GitHub. Cualquier colaborador puede cambiarla y, en un minuto, el cambio se ve aquí.</p>
-      <button id="boton">Pulsa aquí</button>
-      <p id="contador"></p>
+  <p id="aviso" class="aviso" role="status" hidden></p>
+
+  <main id="contenido" tabindex="-1">
+    <!-- INICIO -->
+    <section class="seccion" id="sec-inicio" data-seccion="inicio">
+      <div class="heroe">
+        <img class="heroe-logo" data-img="logo" src="img/logo.svg" alt="Team NEXUS" width="176" height="176">
+        <h1 class="heroe-titulo" data-t="inicio.titulo">Team NEXUS</h1>
+        <p class="heroe-subtitulo" data-t="inicio.subtitulo">La comunidad de los directos de Kyonax 🐉</p>
+        <p class="heroe-lema" data-t="inicio.lema">Apoya en los directos, juega e invita a tu gente. Quien más puntos sume al final del concurso se lleva el premio sorpresa.</p>
+      </div>
+
+      <div class="tarjeta concurso" id="concurso">
+        <p class="concurso-nombre" id="concurso-nombre"></p>
+        <p class="concurso-estado" id="concurso-estado" data-t="concurso.sin">Aún no hay concurso. ¡Vuelve pronto!</p>
+        <div class="cuenta" id="cuenta" hidden>
+          <div><b id="cuenta-dias">0</b><span data-t="tiempo.dias">días</span></div>
+          <div><b id="cuenta-horas">00</b><span data-t="tiempo.horas">horas</span></div>
+          <div><b id="cuenta-minutos">00</b><span data-t="tiempo.minutos">min</span></div>
+          <div><b id="cuenta-segundos">00</b><span data-t="tiempo.segundos">seg</span></div>
+        </div>
+        <p id="concurso-nota" data-t="concurso.terminado_texto" hidden>¡Gracias por participar! Mira el ranking final.</p>
+        <p class="suave pequeno" id="concurso-fechas" hidden></p>
+        <div class="acciones">
+          <a class="boton" href="#juegos" data-t="inicio.jugar">Jugar ahora</a>
+          <a class="boton secundario" href="#ranking" data-t="inicio.ver_ranking">Ver ranking</a>
+        </div>
+      </div>
+
+      <img class="portada" data-img="portada" data-ocultar-sin-imagen alt="" hidden>
+
+      <h2 class="titulo-seccion" data-t="puntos.titulo">Cómo ganar puntos</h2>
+      <ul class="reglas">
+        <li class="tarjeta regla">
+          <span class="regla-ico" aria-hidden="true">🎁</span>
+          <div>
+            <h3 data-t="puntos.directos_t">En los directos</h3>
+            <p data-t="puntos.directos">Comenta, comparte y manda regalos en los directos de Kyonax. Los regalos son lo que más suma.</p>
+          </div>
+        </li>
+        <li class="tarjeta regla">
+          <span class="regla-ico" aria-hidden="true">🎮</span>
+          <div>
+            <h3 data-t="puntos.juegos_t">Jugando aquí</h3>
+            <p id="regla-juegos" data-t="puntos.juegos_100" data-vars='{"ejemplo":"25.200","resultado":"252","porMinuto":5,"divisor":100}'>Cada partida suma tu puntuación sin los dos últimos ceros (25.200 → 252). Además ganas 5 puntos por cada minuto jugado. Sin límites.</p>
+          </div>
+        </li>
+        <li class="tarjeta regla">
+          <span class="regla-ico" aria-hidden="true">🤝</span>
+          <div>
+            <h3 data-t="puntos.invita_t">Invitando</h3>
+            <p id="regla-invita" data-t="puntos.invita" data-vars='{"invita":20,"invitado":20}'>Si alguien llega de tu parte, tú ganas 20 puntos y esa persona gana 20.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="tarjeta premio">
+        <h2 data-t="premio.titulo">Premio sorpresa 🎁</h2>
+        <p data-t="premio.texto">Al final del concurso gana quien tenga más puntos. El premio es sorpresa: ¡no te lo pierdas!</p>
+      </div>
+
+      <div class="tarjeta directos">
+        <h2><span class="en-vivo" aria-hidden="true"></span><span data-t="directos.titulo">Directos todos los días</span></h2>
+        <p data-t="directos.horario">10:00 a. m. – 12:00 p. m. y 9:00 p. m. – 12:00 a. m. (hora de Colombia)</p>
+        <a class="boton rojo" data-enlace="tiktok" href="https://www.tiktok.com/@is.kyonax" target="_blank" rel="noopener" data-t="directos.boton">Ver a Kyonax en TikTok</a>
+      </div>
+    </section>
+
+    <!-- RANKING -->
+    <section class="seccion" id="sec-ranking" data-seccion="ranking" hidden>
+      <h1 class="titulo-pagina" id="ranking-titulo" data-t="ranking.titulo">Ranking</h1>
+      <p class="suave" id="ranking-ronda"></p>
+      <div class="buscador">
+        <label class="solo-lector" for="buscar" data-t="ranking.buscar">Busca un @ o un nombre</label>
+        <input id="buscar" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" data-t-placeholder="ranking.buscar" placeholder="Busca un @ o un nombre">
+      </div>
+      <div class="tarjeta resultado" id="ranking-resultado" hidden></div>
+      <div class="ranking-mensaje" id="ranking-mensaje" role="status"></div>
+      <div class="ranking" id="ranking">
+        <div class="ranking-cabeza" aria-hidden="true">
+          <span>#</span><span data-t="ranking.col_jugador">Jugador</span><span data-t="ranking.col_puntos">Puntos</span>
+        </div>
+        <ol class="ranking-lista" id="ranking-lista"></ol>
+      </div>
+      <p class="suave pequeno centro" id="ranking-actualizado"></p>
+    </section>
+
+    <!-- JUEGOS -->
+    <section class="seccion" id="sec-juegos" data-seccion="juegos" hidden>
+      <h1 class="titulo-pagina" data-t="juegos.titulo">Juegos</h1>
+      <p class="suave" data-t="juegos.intro">Juega con tu @ de TikTok: cada partida y cada minuto suman a tu total. Sin límites.</p>
+      <ul class="juegos">
+        <li class="tarjeta juego-tarjeta">
+          <span class="juego-ico" aria-hidden="true">🎁</span>
+          <div>
+            <h2 data-t="j.regalos.nombre">Atrapa los regalos</h2>
+            <p data-t="j.regalos.desc">Mueve el cofre y atrapa los regalos que caen. Cuidado con las bombas.</p>
+          </div>
+          <a class="boton" href="juego.html?j=regalos" data-t="juegos.jugar">Jugar</a>
+        </li>
+        <li class="tarjeta juego-tarjeta">
+          <span class="juego-ico" aria-hidden="true">🃏</span>
+          <div>
+            <h2 data-t="j.memoria.nombre">Memoria</h2>
+            <p data-t="j.memoria.desc">Encuentra las parejas antes de que se acabe el tiempo.</p>
+          </div>
+          <a class="boton" href="juego.html?j=memoria" data-t="juegos.jugar">Jugar</a>
+        </li>
+        <li class="tarjeta juego-tarjeta">
+          <span class="juego-ico" aria-hidden="true">🐉</span>
+          <div>
+            <h2 data-t="j.dragon.nombre">Esquiva al dragón</h2>
+            <p data-t="j.dragon.desc">Esquiva el fuego del dragón y recoge monedas. Cuanto más aguantes, más sumas.</p>
+          </div>
+          <a class="boton" href="juego.html?j=dragon" data-t="juegos.jugar">Jugar</a>
+        </li>
+        <li class="tarjeta juego-tarjeta">
+          <span class="juego-ico" aria-hidden="true">⚡</span>
+          <div>
+            <h2 data-t="j.reflejos.nombre">Reflejos</h2>
+            <p data-t="j.reflejos.desc">Toca los dragones en cuanto aparezcan. No toques las bombas.</p>
+          </div>
+          <a class="boton" href="juego.html?j=reflejos" data-t="juegos.jugar">Jugar</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- INVITA -->
+    <section class="seccion" id="sec-invita" data-seccion="invita" hidden>
+      <h1 class="titulo-pagina" data-t="invita.titulo">Invita y gana</h1>
+      <p class="suave" id="invita-intro" data-t="invita.intro">¿Llegaste de parte de alguien? Escribe tu @ y el de esa persona: los dos ganan puntos.</p>
+
+      <form class="tarjeta formulario" id="form-invita" novalidate>
+        <label class="campo">
+          <span data-t="invita.tu_usuario">Tu @ de TikTok</span>
+          <span class="arroba"><span aria-hidden="true">@</span><input name="invitado" type="text" required maxlength="25" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></span>
+        </label>
+        <label class="campo">
+          <span data-t="invita.su_usuario">@ de quien te invitó</span>
+          <span class="arroba"><span aria-hidden="true">@</span><input name="invitadoPor" type="text" required maxlength="25" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></span>
+        </label>
+        <label class="campo">
+          <span data-t="invita.nombre">Tu nombre (opcional)</span>
+          <input name="nombre" type="text" maxlength="30" autocomplete="nickname">
+        </label>
+        <button class="boton" type="submit" data-t="invita.enviar">Registrar invitación</button>
+        <p class="mensaje" id="invita-mensaje" role="status" aria-live="polite"></p>
+        <p class="suave pequeno" data-t="invita.reglas">Cada @ solo puede ser invitado una vez y nadie puede invitarse a sí mismo.</p>
+      </form>
+
+      <div class="tarjeta formulario">
+        <h2 data-t="invita.compartir_titulo">Tu enlace para invitar</h2>
+        <p class="suave" data-t="invita.compartir_intro">Escribe tu @ y comparte el enlace: quien entre por él ya tendrá tu @ puesto.</p>
+        <label class="campo">
+          <span data-t="invita.tu_arroba">Tu @</span>
+          <span class="arroba"><span aria-hidden="true">@</span><input id="mi-usuario" type="text" maxlength="25" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></span>
+        </label>
+        <p class="enlace" id="enlace-invitar" hidden></p>
+        <div class="acciones">
+          <button class="boton" type="button" id="copiar" data-t="invita.copiar" disabled>Copiar enlace</button>
+          <button class="boton secundario" type="button" id="compartir" data-t="invita.compartir" hidden>Compartir</button>
+        </div>
+        <p class="mensaje" id="copiar-mensaje" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Última edición: mira el historial del repositorio.</p>
+  <footer class="pie">
+    <p data-t="pie.texto">Team NEXUS · la comunidad de los directos de Kyonax 🐉 TNX, hecha en colaboración.</p>
+    <p><a href="admin.html" data-t="pie.admin">Administración</a></p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
