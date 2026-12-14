@@ -37,7 +37,12 @@ var AJUSTES_POR_DEFECTO = {
 };
 
 var COLORES_PERMITIDOS = ['fondo', 'superficie', 'texto', 'textoSuave', 'dorado', 'rojo', 'resplandor'];
-var IMAGENES_PERMITIDAS = ['logo', 'portada', 'fondo'];
+// Imágenes de la web y de los objetos de los juegos (si no hay, se ven emojis).
+var IMAGENES_PERMITIDAS = ['logo', 'portada', 'fondo',
+  'juego_regalo', 'juego_diamante', 'juego_bomba', 'juego_cofre',
+  'juego_dragon', 'juego_moneda', 'juego_fuego', 'juego_jugador',
+  'juego_carta1', 'juego_carta2', 'juego_carta3', 'juego_carta4',
+  'juego_carta5', 'juego_carta6', 'juego_carta7', 'juego_carta8', 'juego_dorso'];
 var ENLACES_PERMITIDOS = ['tiktok'];
 var TIPOS_IMAGEN = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
 

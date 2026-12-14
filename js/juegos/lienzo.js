@@ -1,4 +1,5 @@
 // Ayudas para los juegos dibujados en <canvas>.
+import { imagenJuego } from './imagenes.js';
 
 export function prepararLienzo(escenario) {
   const canvas = document.createElement('canvas');
@@ -58,6 +59,20 @@ export function dibujarEmoji(ctx, emoji, x, y, tam) {
   const t = Math.max(8, Math.round(tam));
   const lado = Math.ceil(t * 1.3);
   ctx.drawImage(sprite(emoji, t), x - lado / 2, y - lado / 2, lado, lado);
+}
+
+// Objeto del juego: la imagen subida por el panel o, si no hay, el emoji.
+export function dibujarObjeto(ctx, clave, emoji, x, y, tam) {
+  const img = imagenJuego(clave);
+  if (!img) {
+    dibujarEmoji(ctx, emoji, x, y, tam);
+    return;
+  }
+  const lado = tam * 1.15;
+  const r = Math.min(lado / img.naturalWidth, lado / img.naturalHeight);
+  const w = img.naturalWidth * r;
+  const h = img.naturalHeight * r;
+  ctx.drawImage(img, x - w / 2, y - h / 2, w, h);
 }
 
 // Bucle de animación con tiempo de juego: se puede pausar sin saltos.

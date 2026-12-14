@@ -310,6 +310,8 @@ async function arrancar() {
     cargarContenido();
     return;
   }
+  // Aplica ya la copia guardada (colores, textos, imágenes de los juegos).
+  const contenidoListo = cargarContenido();
   const titulo = $('#juego-titulo');
   ponerTexto(titulo, `j.${id}.nombre`);
   ponerTexto($('#intro-nombre'), `j.${id}.nombre`);
@@ -358,7 +360,7 @@ async function arrancar() {
     if (estado.fase === 'jugando') estado.juego.terminar();
   };
 
-  const { estado: conexion } = await cargarContenido();
+  const { estado: conexion } = await contenidoListo;
   const aviso = $('#aviso');
   if (conexion === 'sin_conexion') {
     ponerTexto(aviso, 'aviso.sin_conexion');

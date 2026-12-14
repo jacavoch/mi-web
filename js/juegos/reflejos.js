@@ -3,6 +3,7 @@
 // Tocar una 💣 resta 500. Entre objetivo y objetivo hay 0,3–0,7 s, así que
 // una persona no pasa de unos 30.000 (límite del servidor 45.000).
 import { bucle } from './lienzo.js';
+import { precargar, rellenarConObjeto } from './imagenes.js';
 
 export const info = { icono: '⚡', duracion: 30, cuadrado: true, extra: 'juego.aciertos' };
 
@@ -61,7 +62,7 @@ export function crear(escenario, ev) {
   function ocultar() {
     if (!objetivo) return;
     const h = huecos[objetivo.hueco];
-    h.icono.textContent = '';
+    h.icono.replaceChildren();
     h.boton.classList.remove('activo', 'bomba');
     objetivo = null;
     esperaHasta = tiempo + 0.3 + Math.random() * 0.4;
@@ -77,7 +78,8 @@ export function crear(escenario, ev) {
     const ventana = 1.1 - 0.45 * (tiempo / DURACION);
     objetivo = { hueco: i, tipo, aparecio: tiempo, ventana };
     const h = huecos[i];
-    h.icono.textContent = tipo === 'bomba' ? '💣' : '🐉';
+    if (tipo === 'bomba') rellenarConObjeto(h.icono, 'juego_bomba', '💣');
+    else rellenarConObjeto(h.icono, 'juego_dragon', '🐉');
     h.boton.classList.add('activo');
     h.boton.classList.toggle('bomba', tipo === 'bomba');
   }
@@ -118,8 +120,9 @@ export function crear(escenario, ev) {
   }
 
   function reiniciar() {
+    precargar(['juego_dragon', 'juego_bomba']);
     huecos.forEach((h) => {
-      h.icono.textContent = '';
+      h.icono.replaceChildren();
       h.aviso.textContent = '';
       h.boton.classList.remove('activo', 'bomba');
     });

@@ -111,6 +111,12 @@ export function aplicarContenido(c) {
   document.dispatchEvent(new CustomEvent('tnx:contenido'));
 }
 
+// El modo edición aplica cada cambio guardado al momento y actualiza la copia.
+export function ponerContenido(c) {
+  guardarCopia(c);
+  aplicarContenido(c);
+}
+
 // estado: 'ok' | 'sin_servidor' | 'sin_conexion'
 export async function cargarContenido() {
   const copia = leerCopia();

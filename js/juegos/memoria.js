@@ -2,11 +2,13 @@
 // Cada pareja 1.000 + 250 por cada acierto seguido; al terminar, cada
 // segundo que sobre vale 50. Máximo unos 18.000 (límite del servidor 35.000).
 import { bucle } from './lienzo.js';
+import { FIGURAS_MEMORIA, precargar, rellenarConObjeto } from './imagenes.js';
 
 export const info = { icono: '🃏', duracion: 60, cuadrado: true, extra: 'juego.racha' };
 
 const DURACION = 60;
-const FIGURAS = ['🐉', '🎁', '💎', '👑', '🔥', '⚡', '🪙', '🌙'];
+const FIGURAS = FIGURAS_MEMORIA;
+const claveCarta = (i) => `juego_carta${i + 1}`;
 
 function barajar(lista) {
   const a = lista.slice();
@@ -40,7 +42,8 @@ export function crear(escenario, ev) {
   function voltear(carta, arriba) {
     carta.arriba = arriba;
     carta.boton.classList.toggle('arriba', arriba);
-    carta.cara.textContent = arriba ? carta.figura : '';
+    if (arriba) rellenarConObjeto(carta.cara, claveCarta(carta.figura), FIGURAS[carta.figura]);
+    else carta.cara.replaceChildren();
   }
 
   function tocar(carta) {
@@ -80,7 +83,12 @@ export function crear(escenario, ev) {
   function repartir() {
     clearTimeout(espera);
     tablero.replaceChildren();
-    cartas = barajar([...FIGURAS, ...FIGURAS]).map((figura, i) => {
+    // Si el dorso tiene imagen y aún no había llegado, se pone al llegar.
+    precargar([...FIGURAS.map((_, i) => claveCarta(i)), 'juego_dorso']).then(() => {
+      cartas.forEach((c) => rellenarConObjeto(c.dorso, 'juego_dorso', 'N'));
+    });
+    const indices = FIGURAS.map((_, i) => i);
+    cartas = barajar([...indices, ...indices]).map((figura, i) => {
       const boton = document.createElement('button');
       boton.type = 'button';
       boton.className = 'carta';
@@ -89,9 +97,9 @@ export function crear(escenario, ev) {
       cara.className = 'carta-cara';
       const dorso = document.createElement('span');
       dorso.className = 'carta-dorso';
-      dorso.textContent = 'N';
+      rellenarConObjeto(dorso, 'juego_dorso', 'N');
       boton.append(dorso, cara);
-      const carta = { figura, boton, cara, arriba: false, hecha: false };
+      const carta = { figura, boton, cara, dorso, arriba: false, hecha: false };
       boton.addEventListener('click', () => tocar(carta));
       tablero.append(boton);
       return carta;

@@ -418,6 +418,16 @@ test('textos, colores, imágenes y enlaces se guardan y salen en contenido', () 
   assert.equal(c.imagenes.logo, 'https://ejemplo.com/a.png');
   assert.equal(c.enlaces.tiktok, 'https://www.tiktok.com/@is.kyonax');
 
+  // Imágenes de los objetos de los juegos
+  assert.equal(srv.llamar('admin_estilo_guardar', { token, imagenes: { juego_regalo: 'https://ejemplo.com/rosa.png', juego_carta3: 'https://ejemplo.com/c3.png' } }).ok, true);
+  assert.equal(srv.llamar('admin_estilo_guardar', { token, imagenes: { juego_inventado: 'https://ejemplo.com/x.png' } }).error, 'valor_invalido');
+  const conJuegos = srv.llamar('contenido').ajustes.imagenes;
+  assert.equal(conJuegos.juego_regalo, 'https://ejemplo.com/rosa.png');
+  assert.equal(conJuegos.juego_carta3, 'https://ejemplo.com/c3.png');
+  assert.equal(conJuegos.logo, 'https://ejemplo.com/a.png', 'las demás imágenes se mantienen');
+  srv.llamar('admin_estilo_guardar', { token, imagenes: { juego_regalo: '' } });
+  assert.equal(srv.llamar('contenido').ajustes.imagenes.juego_regalo, undefined, 'vacío vuelve al emoji');
+
   const png = Buffer.from('89504e470d0a1a0a', 'hex').toString('base64');
   const sub = srv.llamar('admin_imagen_subir', { token, nombre: 'logo.png', tipo: 'image/png', datos: png });
   assert.equal(sub.ok, true, JSON.stringify(sub));

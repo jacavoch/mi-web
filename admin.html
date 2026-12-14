@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel · Team NEXUS</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="pagina-admin">
+  <header class="cabecera">
+    <a class="marca" href="index.html">
+      <img src="img/logo.webp" alt="" width="40" height="40">
+      <span class="marca-nombre">Team <b>NEXUS</b></span>
+    </a>
+    <span class="admin-etiqueta">Panel</span>
+    <div class="admin-cuenta" id="mi-sesion" hidden>
+      <span id="mi-sesion-usuario"></span>
+      <button class="boton secundario pequeno" type="button" id="salir">Salir</button>
+    </div>
+  </header>
+
+  <main class="admin" id="contenido">
+    <p class="centro suave" id="cargando">Cargando…</p>
+
+    <!-- Sin servidor -->
+    <div class="tarjeta" id="vista-sin-servidor" hidden>
+      <h1 class="titulo-pagina">Panel de administración</h1>
+      <p>La web todavía no está conectada al servidor de Google.</p>
+      <p class="suave">Cuando el dueño publique el script y ponga su dirección en <code>js/config.js</code>, aquí se podrá entrar.</p>
+    </div>
+
+    <!-- Error de conexión -->
+    <div class="tarjeta" id="vista-error" hidden>
+      <h1 class="titulo-pagina">Panel de administración</h1>
+      <p id="error-texto">No hay conexión con el servidor.</p>
+      <button class="boton" type="button" id="reintentar">Reintentar</button>
+    </div>
+
+    <!-- Instalación -->
+    <form class="tarjeta formulario" id="vista-instalar" novalidate hidden>
+      <h1 class="titulo-pagina">Instalar el panel</h1>
+      <p>Crea la cuenta del <b>administrador principal</b>. Tendrá todos los permisos y nadie podrá quitárselos.</p>
+      <p class="suave">El código está en la hoja de Google «Team Nexus – Base de datos», pestaña <b>Instalación</b>.</p>
+      <label class="campo">Código de instalación
+        <input name="codigo" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+      </label>
+      <label class="campo">Tu usuario
+        <input name="usuario" type="text" required autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="25">
+      </label>
+      <label class="campo">Contraseña (mínimo 8 caracteres)
+        <input name="clave" type="password" required autocomplete="new-password" minlength="8">
+      </label>
+      <label class="campo">Repite la contraseña
+        <input name="clave2" type="password" required autocomplete="new-password" minlength="8">
+      </label>
+      <button class="boton" type="submit">Crear administrador</button>
+      <p class="mensaje" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Entrar -->
+    <form class="tarjeta formulario" id="vista-login" novalidate hidden>
+      <h1 class="titulo-pagina">Entrar al panel</h1>
+      <label class="campo">Usuario
+        <input name="usuario" type="text" required autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="25">
+      </label>
+      <label class="campo">Contraseña
+        <input name="clave" type="password" required autocomplete="current-password">
+      </label>
+      <button class="boton" type="submit">Entrar</button>
+      <p class="mensaje" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Panel -->
+    <div id="vista-panel" hidden>
+      <nav class="admin-menu" id="admin-menu" aria-label="Secciones del panel">
+        <a href="#resumen" data-ir="resumen">Resumen</a>
+        <a href="#concurso" data-ir="concurso" data-permiso="concurso">Concurso</a>
+        <a href="#puntos" data-ir="puntos" data-permiso="puntos">Puntos</a>
+        <a href="#jugadores" data-ir="jugadores" data-permiso="moderar">Jugadores</a>
+        <a href="#ranking" data-ir="ranking">Ranking</a>
+        <a href="#usuarios" data-ir="usuarios" data-permiso="usuarios">Usuarios</a>
+        <a href="#registro" data-ir="registro">Registro</a>
+        <a href="#cuenta" data-ir="cuenta">Mi cuenta</a>
+      </nav>
+
+      <!-- Resumen -->
+      <section class="admin-seccion" data-panel="resumen">
+        <div class="tarjeta">
+          <h2>Concurso actual</h2>
+          <div id="resumen-concurso"></div>
+        </div>
+        <div class="acciones" id="resumen-acciones">
+          <a class="boton" href="index.html?editar=1" id="boton-editar" hidden>✏️ Editar la web</a>
+          <a class="boton secundario" href="index.html">Ver la web</a>
+        </div>
+        <div class="tarjeta">
+          <h2>Los 5 primeros</h2>
+          <div id="resumen-top"></div>
+        </div>
+      </section>
+
+      <!-- Concurso -->
+      <section class="admin-seccion" data-panel="concurso" hidden>
+        <form class="tarjeta formulario" id="form-ronda-editar" novalidate>
+          <h2>Fechas del concurso actual</h2>
+          <p class="suave pequeno">Hora de Colombia. Cambiar las fechas o el nombre <b>no borra</b> los puntos.</p>
+          <label class="campo">Nombre del concurso
+            <input name="nombre" type="text" maxlength="60" required>
+          </label>
+          <div class="fila-campos">
+            <label class="campo">Empieza
+              <input name="inicio" type="datetime-local" required>
+            </label>
+            <label class="campo">Termina
+              <input name="fin" type="datetime-local" required>
+            </label>
+          </div>
+          <button class="boton" type="submit">Guardar cambios</button>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="tarjeta formulario peligro" id="form-ronda-nueva" novalidate>
+          <h2>Empezar un concurso nuevo</h2>
+          <p class="suave pequeno">Los puntos de <b>todos</b> empiezan de 0 en el concurso nuevo. El concurso anterior queda guardado y su ranking se puede consultar.</p>
+          <label class="campo">Nombre del concurso
+            <input name="nombre" type="text" maxlength="60" required placeholder="Ej.: Concurso de enero">
+          </label>
+          <div class="fila-campos">
+            <label class="campo">Empieza
+              <input name="inicio" type="datetime-local" required>
+            </label>
+            <label class="campo">Termina
+              <input name="fin" type="datetime-local" required>
+            </label>
+          </div>
+          <button class="boton rojo" type="submit">Empezar concurso nuevo</button>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+
+        <form class="tarjeta formulario" id="form-ajustes" novalidate>
+          <h2>Valores de los puntos</h2>
+          <div class="fila-campos">
+            <label class="campo">Puntos por minuto jugado
+              <input name="porMinuto" type="number" min="0" max="1000" step="1" required>
+            </label>
+            <label class="campo">Divisor de la puntuación
+              <input name="divisor" type="number" min="1" max="1000000" step="1" required>
+            </label>
+            <label class="campo">Puntos para quien invita
+              <input name="referidoInvita" type="number" min="0" max="100000" step="1" required>
+            </label>
+            <label class="campo">Puntos para el invitado
+              <input name="referidoInvitado" type="number" min="0" max="100000" step="1" required>
+            </label>
+          </div>
+          <p class="suave pequeno" id="ejemplo-divisor"></p>
+          <button class="boton" type="submit">Guardar valores</button>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="tarjeta">
+          <h2>Historial de concursos</h2>
+          <div id="lista-rondas"></div>
+        </div>
+      </section>
+
+      <!-- Puntos -->
+      <section class="admin-seccion" data-panel="puntos" hidden>
+        <form class="tarjeta formulario" id="form-puntos" novalidate>
+          <h2>Sumar o quitar puntos</h2>
+          <p class="suave pequeno">Para los puntos de los directos (regalos, participación) o para corregir errores. Se aplican al concurso actual.</p>
+          <label class="campo">@ del jugador
+            <span class="arroba"><span aria-hidden="true">@</span><input name="usuario" type="text" required maxlength="25" autocomplete="off" autocapitalize="off" spellcheck="false"></span>
+          </label>
+          <label class="campo">Puntos (en negativo para quitar)
+            <input name="puntos" type="number" step="1" required inputmode="numeric">
+          </label>
+          <fieldset class="opciones">
+            <legend>Tipo</legend>
+            <label><input type="radio" name="tipo" value="directo" checked> Directo (regalos y participación en los lives)</label>
+            <label><input type="radio" name="tipo" value="ajuste"> Ajuste (corrección)</label>
+          </fieldset>
+          <label class="campo">Detalle (opcional)
+            <input name="detalle" type="text" maxlength="100" placeholder="Ej.: León en el directo del 14/12">
+          </label>
+          <button class="boton" type="submit">Guardar puntos</button>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Jugadores -->
+      <section class="admin-seccion" data-panel="jugadores" hidden>
+        <form class="tarjeta formulario" id="form-jugador" novalidate>
+          <h2>Buscar jugador</h2>
+          <div class="fila-entrada">
+            <span class="arroba"><span aria-hidden="true">@</span><input name="usuario" type="text" required maxlength="25" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="@ del jugador"></span>
+            <button class="boton" type="submit">Ver</button>
+          </div>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+        <div id="ficha-jugador"></div>
+      </section>
+
+      <!-- Ranking -->
+      <section class="admin-seccion" data-panel="ranking" hidden>
+        <div class="tarjeta formulario">
+          <h2>Ranking</h2>
+          <div class="fila-campos">
+            <label class="campo">Concurso
+              <select id="ranking-ronda"></select>
+            </label>
+            <label class="campo">Buscar
+              <input id="ranking-buscar" type="search" placeholder="@ o nombre" autocomplete="off">
+            </label>
+          </div>
+          <div class="acciones">
+            <button class="boton secundario pequeno" type="button" id="ranking-csv">Descargar CSV</button>
+          </div>
+        </div>
+        <div id="ranking-tabla"></div>
+      </section>
+
+      <!-- Usuarios -->
+      <section class="admin-seccion" data-panel="usuarios" hidden>
+        <div class="tarjeta">
+          <h2>Usuarios del panel</h2>
+          <div id="lista-usuarios"></div>
+        </div>
+        <form class="tarjeta formulario" id="form-usuario" novalidate>
+          <h2 id="form-usuario-titulo">Nuevo usuario</h2>
+          <label class="campo">Usuario
+            <input name="usuario" type="text" required maxlength="25" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </label>
+          <label class="campo"><span id="etiqueta-clave">Contraseña (mínimo 8 caracteres)</span>
+            <input name="clave" type="password" autocomplete="new-password">
+          </label>
+          <fieldset class="opciones permisos" id="permisos">
+            <legend>Permisos</legend>
+          </fieldset>
+          <label class="casilla"><input type="checkbox" name="activo" checked> Activo (puede entrar al panel)</label>
+          <div class="acciones">
+            <button class="boton" type="submit">Guardar usuario</button>
+            <button class="boton secundario" type="button" id="usuario-cancelar" hidden>Cancelar</button>
+          </div>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+        <div class="tarjeta formulario">
+          <h2>Conexión con los directos de TikTok (socio)</h2>
+          <p class="suave pequeno">El sistema del socio envía los puntos de los directos con una clave secreta. Al generar una clave nueva, la anterior deja de funcionar.</p>
+          <button class="boton secundario" type="button" id="generar-clave">Generar clave nueva</button>
+          <div id="clave-socio" hidden>
+            <p><b>Copia esta clave ahora: no se vuelve a mostrar.</b></p>
+            <pre class="codigo" id="clave-socio-texto"></pre>
+            <button class="boton pequeno" type="button" id="copiar-clave">Copiar clave</button>
+            <p class="suave pequeno">Cómo usarla: el README del repositorio explica la petición (acción <code>integracion_puntos</code>).</p>
+          </div>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Registro -->
+      <section class="admin-seccion" data-panel="registro" hidden>
+        <div class="tarjeta">
+          <h2>Registro de cambios</h2>
+          <p class="suave pequeno">Las últimas 200 acciones hechas desde el panel.</p>
+          <div id="lista-registro"></div>
+        </div>
+      </section>
+
+      <!-- Mi cuenta -->
+      <section class="admin-seccion" data-panel="cuenta" hidden>
+        <div class="tarjeta">
+          <h2>Mi cuenta</h2>
+          <p id="cuenta-datos"></p>
+          <p id="cuenta-permisos"></p>
+        </div>
+        <form class="tarjeta formulario" id="form-clave" novalidate>
+          <h2>Cambiar mi contraseña</h2>
+          <label class="campo">Contraseña actual
+            <input name="actual" type="password" required autocomplete="current-password">
+          </label>
+          <label class="campo">Contraseña nueva (mínimo 8 caracteres)
+            <input name="nueva" type="password" required autocomplete="new-password" minlength="8">
+          </label>
+          <label class="campo">Repite la contraseña nueva
+            <input name="nueva2" type="password" required autocomplete="new-password" minlength="8">
+          </label>
+          <button class="boton" type="submit">Cambiar contraseña</button>
+          <p class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

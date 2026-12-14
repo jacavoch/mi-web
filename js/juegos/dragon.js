@@ -1,7 +1,8 @@
 // Esquiva al dragón: sobrevive al fuego y recoge monedas.
 // Cada segundo vivo +100 y cada 🪙 +500 (unos 350 por segundo como mucho,
 // por debajo del límite del servidor). Termina solo a los 30 minutos.
-import { prepararLienzo, dibujarEmoji, bucle, controlHorizontal, efectos, leerPaleta } from './lienzo.js';
+import { prepararLienzo, dibujarEmoji, dibujarObjeto, bucle, controlHorizontal, efectos, leerPaleta } from './lienzo.js';
+import { imagenJuego, precargar } from './imagenes.js';
 
 export const info = { icono: '🐉', duracion: 0, extra: 'juego.monedas' };
 
@@ -95,7 +96,12 @@ export function crear(escenario, ev) {
     const jy = dim.alto * 0.88;
     const rj = radioJugador();
     const rb = radioBola();
+    const imagenFuego = imagenJuego('juego_fuego');
     bolas.forEach((b) => {
+      if (imagenFuego) {
+        dibujarObjeto(ctx, 'juego_fuego', '🔥', b.x, b.y, rb * 2.6);
+        return;
+      }
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       if (Math.hypot(b.x - jx, b.y - jy) < (rj + rb) * 0.78) muerto = true;
@@ -124,13 +130,18 @@ export function crear(escenario, ev) {
     ctx.save();
     ctx.shadowColor = paleta.rojo;
     ctx.shadowBlur = 24;
-    dibujarEmoji(ctx, '🐉', dragonX * dim.ancho, dim.alto * 0.1, Math.max(40, l * 0.16));
+    dibujarObjeto(ctx, 'juego_dragon', '🐉', dragonX * dim.ancho, dim.alto * 0.1, Math.max(40, l * 0.16));
     ctx.restore();
     // Monedas
-    monedas.forEach((m) => dibujarEmoji(ctx, '🪙', m.x * dim.ancho, m.y * dim.alto, Math.max(22, l * 0.07)));
+    monedas.forEach((m) => dibujarObjeto(ctx, 'juego_moneda', '🪙', m.x * dim.ancho, m.y * dim.alto, Math.max(22, l * 0.07)));
     // Bolas de fuego
     const rb = radioBola();
+    const imagenFuego = imagenJuego('juego_fuego');
     bolas.forEach((b) => {
+      if (imagenFuego) {
+        dibujarObjeto(ctx, 'juego_fuego', '🔥', b.x, b.y, rb * 2.6);
+        return;
+      }
       const g = ctx.createRadialGradient(b.x, b.y, 1, b.x, b.y, rb * 1.8);
       g.addColorStop(0, '#fff6c8');
       g.addColorStop(0.35, paleta.resplandor);
@@ -147,6 +158,8 @@ export function crear(escenario, ev) {
     const rj = radioJugador();
     if (muerto) {
       dibujarEmoji(ctx, '💥', jx, jy, rj * 3 * (1 + explosion));
+    } else if (imagenJuego('juego_jugador')) {
+      dibujarObjeto(ctx, 'juego_jugador', '🛡️', jx, jy, rj * 2.2);
     } else {
       ctx.save();
       ctx.shadowColor = paleta.resplandor;
@@ -180,6 +193,7 @@ export function crear(escenario, ev) {
 
   function reiniciar() {
     paleta = leerPaleta();
+    precargar(['juego_dragon', 'juego_moneda', 'juego_fuego', 'juego_jugador']);
     jugadorX = 0.5;
     control.poner(0.5);
     dragonX = 0.5;

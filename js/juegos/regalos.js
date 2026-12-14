@@ -1,11 +1,13 @@
 // Atrapa los regalos: mueve el cofre y atrapa lo que cae durante 45 s.
 // 🎁 +100 × combo (×1 a ×5), 💎 +500, 💣 −500 y pierdes el combo.
 // Máximo teórico muy por debajo del límite del servidor (60.000).
-import { prepararLienzo, dibujarEmoji, bucle, controlHorizontal, efectos, leerPaleta } from './lienzo.js';
+import { prepararLienzo, dibujarObjeto, bucle, controlHorizontal, efectos, leerPaleta } from './lienzo.js';
+import { imagenJuego, precargar } from './imagenes.js';
 
 export const info = { icono: '🎁', duracion: 45, extra: 'juego.combo' };
 
 const DURACION = 45;
+const CLAVES = { regalo: 'juego_regalo', diamante: 'juego_diamante', bomba: 'juego_bomba' };
 
 export function crear(escenario, ev) {
   const lz = prepararLienzo(escenario);
@@ -103,6 +105,12 @@ export function crear(escenario, ev) {
 
   function dibujarCofre() {
     const w = anchoCofre();
+    const imagen = imagenJuego('juego_cofre');
+    if (imagen) {
+      const h = w * (imagen.naturalHeight / imagen.naturalWidth);
+      ctx.drawImage(imagen, cofreX * dim.ancho - w / 2, 0.88 * dim.alto - h / 2, w, h);
+      return;
+    }
     const h = w * 0.55;
     const x = cofreX * dim.ancho - w / 2;
     const y = 0.86 * dim.alto - h * 0.35;
@@ -136,7 +144,7 @@ export function crear(escenario, ev) {
     ctx.globalAlpha = 1;
     const tam = tamObjeto();
     const emojis = { regalo: '🎁', diamante: '💎', bomba: '💣' };
-    objetos.forEach((o) => dibujarEmoji(ctx, emojis[o.tipo], o.x * dim.ancho, o.y * dim.alto, tam));
+    objetos.forEach((o) => dibujarObjeto(ctx, CLAVES[o.tipo], emojis[o.tipo], o.x * dim.ancho, o.y * dim.alto, tam));
     dibujarCofre();
     textos.dibujar(ctx);
     ctx.restore();
@@ -154,6 +162,7 @@ export function crear(escenario, ev) {
 
   function reiniciar() {
     paleta = leerPaleta();
+    precargar([...Object.values(CLAVES), 'juego_cofre']);
     objetos = [];
     textos.limpiar();
     cofreX = 0.5;
