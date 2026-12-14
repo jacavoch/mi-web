@@ -76,6 +76,7 @@ const ERRORES = {
   imagen_invalida: 'La imagen no es válida.',
   sin_servidor: 'La web aún no está conectada al servidor de Google.',
   sin_conexion: 'No hay conexión con el servidor. Inténtalo de nuevo.',
+  ocupado: 'El servidor está ocupado. Inténtalo de nuevo en unos segundos.',
   error_interno: 'Error en el servidor. Inténtalo de nuevo; si sigue pasando, avisa al dueño.',
 };
 

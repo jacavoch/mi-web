@@ -12,9 +12,10 @@
  * Nota: este archivo evita `?.` y `??` a propósito.
  */
 
-// IDs de Google Drive (se rellenan al crear la carpeta y la hoja).
-var ID_HOJA = 'PON_AQUI_EL_ID_DE_LA_HOJA';
-var ID_CARPETA_IMAGENES = 'PON_AQUI_EL_ID_DE_LA_CARPETA_DE_IMAGENES';
+// Hoja «Team Nexus – Base de datos» y carpeta «Imágenes» de la carpeta
+// «Team Nexus – Concurso» del Drive del dueño.
+var ID_HOJA = '1VLuMZEn8xYIpftty655b70AzspYtBwacQISmLTeFu2s';
+var ID_CARPETA_IMAGENES = '1TYAoTaNFyuZdds1SQfoX4-cbLdhi0f5f';
 
 var PERMISOS = ['textos', 'diseno', 'puntos', 'moderar', 'concurso', 'usuarios'];
 
