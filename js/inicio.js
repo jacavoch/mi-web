@@ -6,38 +6,11 @@ import {
   estadoRonda, partesTiempo, puntosPartida, buscarEnRanking, fechaColombia, formatoNumero,
   normalizarUsuario, limpiarNombre,
 } from './util.js';
+import { $, crear, ponerTexto, ponerMensaje } from './dom.js';
 
-const $ = (sel) => document.querySelector(sel);
 const PESTANAS = ['inicio', 'ranking', 'juegos', 'invita'];
 const parametros = new URLSearchParams(location.search);
 let pestanaActual = 'inicio';
-
-function crear(etiqueta, clase, texto) {
-  const el = document.createElement(etiqueta);
-  if (clase) el.className = clase;
-  if (texto !== undefined) el.textContent = texto;
-  return el;
-}
-
-// Texto que se vuelve a traducir solo al cambiar de idioma.
-function ponerTexto(el, clave, vars) {
-  el.dataset.t = clave;
-  if (vars) el.dataset.vars = JSON.stringify(vars);
-  else delete el.dataset.vars;
-  el.textContent = t(clave, vars);
-}
-
-function ponerMensaje(el, clave, vars, tipo) {
-  el.classList.remove('ok', 'error');
-  if (!clave) {
-    delete el.dataset.t;
-    delete el.dataset.vars;
-    el.textContent = '';
-    return;
-  }
-  if (tipo) el.classList.add(tipo);
-  ponerTexto(el, clave, vars);
-}
 
 function claveError(e) {
   const codigo = e && e.codigo;

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juegos · Team NEXUS</title>
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/logo-180.png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/juego.js"></script>
+</head>
+<body class="pagina-juego">
+  <header class="cabecera">
+    <a class="volver" href="index.html#juegos" data-t="juego.volver">← Volver</a>
+    <p class="juego-titulo" id="juego-titulo"></p>
+    <div class="idiomas" role="group" data-t-aria="web.idioma" aria-label="Idioma">
+      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <p id="aviso" class="aviso" role="status" hidden></p>
+
+  <main id="contenido">
+    <div class="tarjeta" id="no-existe" hidden>
+      <p data-t="juego.no_existe">Ese juego no existe.</p>
+      <a class="boton" href="index.html#juegos" data-t="juego.volver">← Volver</a>
+    </div>
+
+    <form class="tarjeta formulario" id="form-usuario" novalidate hidden>
+      <div class="juego-intro">
+        <span class="juego-ico" id="intro-ico" aria-hidden="true"></span>
+        <h1 id="intro-nombre"></h1>
+      </div>
+      <p class="suave" id="intro-como"></p>
+      <p data-t="juego.pedir_usuario">Escribe tu @ de TikTok para que tus puntos se sumen.</p>
+      <label class="campo">
+        <span data-t="juego.tu_usuario">Tu @ de TikTok</span>
+        <span class="arroba"><span aria-hidden="true">@</span><input name="usuario" type="text" maxlength="25" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></span>
+      </label>
+      <button class="boton" type="submit" data-t="juego.empezar">Empezar</button>
+      <p class="mensaje" id="usuario-mensaje" role="status" aria-live="polite"></p>
+      <button class="boton-texto" type="button" id="practicar" data-t="juego.practicar">Jugar sin sumar puntos</button>
+    </form>
+
+    <section class="zona-juego" id="zona-juego" hidden>
+      <div class="jugador-barra">
+        <p id="jugador"></p>
+        <button class="boton secundario pequeno" type="button" id="cambiar" data-t="juego.cambiar">Cambiar</button>
+      </div>
+      <p class="estado-sesion" id="estado-sesion" role="status"></p>
+      <div class="marcador">
+        <div><span data-t="juego.puntuacion">Puntuación</span><b id="marcador-puntos">0</b></div>
+        <div><span data-t="juego.tiempo">Tiempo</span><b id="marcador-tiempo">0</b></div>
+        <div><span id="marcador-extra-titulo"></span><b id="marcador-extra">0</b></div>
+      </div>
+      <div class="escenario" id="escenario">
+        <div class="capa" id="capa"></div>
+      </div>
+      <p class="suave pequeno centro" id="resumen"></p>
+    </section>
+  </main>
+</body>
+</html>
