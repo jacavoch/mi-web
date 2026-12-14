@@ -193,8 +193,9 @@ function alApretarTexto(ev) {
   if (modoTextos && textoEditable(ev.target)) ev.preventDefault();
 }
 
+// Todo lo que vaya entre llaves sin espacios cuenta como dato (también {mañana}).
 function variablesDe(texto) {
-  return new Set((String(texto || '').match(/\{(\w+)\}/g) || []).map((v) => v.slice(1, -1)));
+  return new Set((String(texto || '').match(/\{[^{}\s]+\}/g) || []).map((v) => v.slice(1, -1)));
 }
 
 const IDIOMAS = [['es', 'Español'], ['en', 'Inglés (English)']];
