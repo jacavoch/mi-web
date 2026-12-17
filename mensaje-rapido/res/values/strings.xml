@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mensaje Rápido</string>
+    <string name="descripcion_servicio">Muestra tres burbujas numeradas que tú ubicas: 1 Abrir, 2 Escribir y 3 Enviar. Al tocar la 3 hace el recorrido: toca la 1, toca la 2 y escribe tu mensaje guardado, y pulsa debajo de la 3. Puede repetirlo cada cierto tiempo, y sus botones de clic tocan el punto que elijas cada pocos milisegundos. Mensaje Rápido no usa internet y no guarda lo que hay en tu pantalla.</string>
+</resources>

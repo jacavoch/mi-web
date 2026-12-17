@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android:canRequestFilterKeyEvents es un marcador de posición: build.sh lo convierte en
+     android:canPerformGestures (Android 7+, para tocar debajo de las burbujas), que el aapt de
+     Ubuntu no conoce. Ver parchear_gestos.py. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewFocused|typeViewClicked|typeViewTextSelectionChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows|flagReportViewIds|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canRequestFilterKeyEvents="true"
+    android:notificationTimeout="100"
+    android:description="@string/descripcion_servicio"
+    android:settingsActivity="com.mensajerapido.MainActivity" />
