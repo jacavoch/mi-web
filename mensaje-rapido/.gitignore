@@ -1,0 +1,7 @@
+# Lo que genera build.sh y test.sh
+build/
+
+# Llave de firma: nunca va al repositorio (es público)
+firma/
+*.jks
+*.keystore
