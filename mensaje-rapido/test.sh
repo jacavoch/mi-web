@@ -2,7 +2,7 @@
 # Corre las pruebas de la lógica en Java puro (no necesitan Android).
 set -e
 cd "$(dirname "$0")"
-PUROS="BotonEnviar Lista Geometria Repeticion Ajustes Recorrido Envio Clics Puntos"
+PUROS="BotonEnviar Lista Geometria Repeticion Ajustes Recorrido Envio Clics Puntos Sorteo"
 rm -rf build/test && mkdir -p build/test
 CP=/usr/share/java/junit4.jar:/usr/share/java/hamcrest-core.jar
 FUENTES=""; PRUEBAS=""

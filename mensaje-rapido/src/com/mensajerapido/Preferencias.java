@@ -9,6 +9,7 @@ final class Preferencias {
 
     static final String CLAVE_MENSAJES = "mensajes";
     static final String CLAVE_ACTUAL = "mensaje_actual";
+    static final String CLAVE_AZAR = "al_azar";
     static final String CLAVE_VISIBLE = "burbuja_visible";
     static final String CLAVE_PASO_ABRIR = "paso_abrir";
     static final String CLAVE_PASO_ESCRIBIR = "paso_escribir";
@@ -56,6 +57,15 @@ final class Preferencias {
             return null;
         }
         return lista.get(Geometria.limitar(indiceActual(contexto), 0, lista.size() - 1));
+    }
+
+    /** 🎲 Al azar: cada envío saca uno de los mensajes guardados (si está apagado, se envía el ✓). */
+    static boolean alAzar(Context contexto) {
+        return de(contexto).getBoolean(CLAVE_AZAR, false);
+    }
+
+    static void ponerAlAzar(Context contexto, boolean alAzar) {
+        de(contexto).edit().putBoolean(CLAVE_AZAR, alAzar).apply();
     }
 
     // ---------- Burbujas ----------

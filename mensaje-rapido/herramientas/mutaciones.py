@@ -77,13 +77,20 @@ MUT = [
     ("aviso con margen de más", "Clics.java", "ahora - ultimoToque > intervaloMs + 3000L", "ahora - ultimoToque > intervaloMs + 6000L"),
     ("aviso repetido", "Clics.java", "ahora - ultimoAviso > 8000", "true"),
     ("aviso aunque apagados", "Clics.java", "return activos && !enCiclo && !panelAbierto", "return !enCiclo && !panelAbierto"),
+    ("sorteo sin barajar", "Sorteo.java", "            Collections.shuffle(bolsa, azar);\n", ""),
+    ("sorteo repite al cambiar de vuelta", "Sorteo.java", "if (bolsa.get(0).equals(ultimo)) {", "if (false) {"),
+    ("sorteo no recuerda el último", "Sorteo.java", "ultimo = bolsa.remove(0);\n        return ultimo;", "return bolsa.remove(0);"),
+    ("sorteo no ve cambios de lista", "Sorteo.java", "if (!mensajes.equals(barajadaDe)) {", "if (false) {"),
+    ("sorteo sin cuidar la lista vacía", "Sorteo.java", "if (mensajes.isEmpty()) {\n            return null;\n        }\n", ""),
+    ("devolver al final", "Sorteo.java", "bolsa.add(0, mensaje);", "bolsa.add(mensaje);"),
+    ("devolver sin efecto", "Sorteo.java", "bolsa.add(0, mensaje);", ";"),
     ("envío nunca trabado", "Recorrido.java", "return enCiclo && ahora - empezoEn > 20000;", "return false;"),
     ("trabado sin estar enviando", "Recorrido.java", "return enCiclo && ahora - empezoEn > 20000;", "return ahora - empezoEn > 20000;"),
     ("trabado muy pronto", "Recorrido.java", "ahora - empezoEn > 20000", "ahora - empezoEn > 1000"),
 ]
 
 def correr(src_dir, out_dir):
-    fuentes = [str(src_dir / f"{n}.java") for n in ("BotonEnviar", "Lista", "Geometria", "Repeticion", "Ajustes", "Recorrido", "Envio", "Clics", "Puntos")]
+    fuentes = [str(src_dir / f"{n}.java") for n in ("BotonEnviar", "Lista", "Geometria", "Repeticion", "Ajustes", "Recorrido", "Envio", "Clics", "Puntos", "Sorteo")]
     pruebas = [str(p) for p in (PROYECTO / "test/com/mensajerapido").glob("*.java")]
     c = subprocess.run(["javac", "-encoding", "UTF-8", "-d", str(out_dir), "-cp", CP, *fuentes, *pruebas],
                        capture_output=True, text=True)

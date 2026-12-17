@@ -44,6 +44,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * Servicio de accesibilidad de Mensaje Rápido.
@@ -89,6 +90,7 @@ public class BurbujaService extends AccessibilityService {
     private TextView textoEstadoClics;
     private TextView textoMensaje;
     private TextView textoOcultar;
+    private TextView textoAzar;
     private TextView aviso;
     private WindowManager.LayoutParams paramsAviso;
     private boolean enCiclo;
@@ -99,6 +101,7 @@ public class BurbujaService extends AccessibilityService {
     private long ultimoToqueEn;
     private long ultimoAvisoEsperaEn = -100000;
     private long cicloEmpezoEn;
+    private final Sorteo sorteo = new Sorteo(new Random());
     private int cicloActual;
     private long finDelLoteEn;
     private String motivoSinToques = "";
@@ -141,12 +144,14 @@ public class BurbujaService extends AccessibilityService {
         final String mensaje;
         final boolean repitiendo;
         final int id;
+        final boolean delSorteo;
         AccessibilityNodeInfo campo;
 
-        Ciclo(String mensaje, boolean repitiendo, int id) {
+        Ciclo(String mensaje, boolean repitiendo, int id, boolean delSorteo) {
             this.mensaje = mensaje;
             this.repitiendo = repitiendo;
             this.id = id;
+            this.delSorteo = delSorteo;
         }
     }
 
@@ -823,6 +828,13 @@ public class BurbujaService extends AccessibilityService {
             }
         });
         lista.addView(textoMensaje);
+        textoAzar = filaAccion("", 0xFF6A1B9A, new Runnable() {
+            @Override
+            public void run() {
+                Preferencias.ponerAlAzar(BurbujaService.this, !Preferencias.alAzar(BurbujaService.this));
+            }
+        });
+        lista.addView(textoAzar);
         textoOcultar = filaAccion("", 0xFF5F6368, new Runnable() {
             @Override
             public void run() {
@@ -882,6 +894,7 @@ public class BurbujaService extends AccessibilityService {
         textoEstadoClics = null;
         textoMensaje = null;
         textoOcultar = null;
+        textoAzar = null;
     }
 
     private void refrescarPanel() {
@@ -891,7 +904,18 @@ public class BurbujaService extends AccessibilityService {
         textoEstadoMensajes.setText("Mensajes · " + textoEstado());
         textoEstadoClics.setText("Clics · " + textoEstadoClics());
         String mensaje = Preferencias.mensajeActual(this);
-        textoMensaje.setText(mensaje == null ? "Sin mensajes guardados" : "✉ «" + mensaje + "»  · toca para cambiar");
+        boolean azar = Preferencias.alAzar(this);
+        int cuantos = Preferencias.mensajes(this).size();
+        if (mensaje == null) {
+            textoMensaje.setText("Sin mensajes guardados");
+        } else if (azar && cuantos > 1) {
+            textoMensaje.setText("✉ Al azar entre tus " + cuantos + " mensajes");
+        } else if (azar) {
+            textoMensaje.setText("✉ «" + mensaje + "»  · es tu único mensaje");
+        } else {
+            textoMensaje.setText("✉ «" + mensaje + "»  · toca para cambiar");
+        }
+        textoAzar.setText(azar ? "🎲 Al azar: sí · toca para apagar" : "🎲 Al azar: no · toca para prender");
         textoOcultar.setText(Preferencias.burbujaVisible(this) ? "Ocultar burbujas" : "Mostrar burbujas");
     }
 
@@ -899,6 +923,10 @@ public class BurbujaService extends AccessibilityService {
         List<String> lista = Preferencias.mensajes(this);
         if (lista.isEmpty()) {
             avisar("Guarda tus mensajes en la app.");
+            return;
+        }
+        if (Preferencias.alAzar(this)) {
+            avisar("Apaga 🎲 Al azar para elegir uno.");
             return;
         }
         int actual = Geometria.limitar(Preferencias.indiceActual(this), 0, lista.size() - 1);
@@ -1369,11 +1397,17 @@ public class BurbujaService extends AccessibilityService {
 
     // ---------- El recorrido: 1 Abrir → 2 Escribir → 3 Enviar ----------
 
+    /** Con 🎲 Al azar, el que toca en el sorteo; si no, el ✓. Null si no hay mensajes. */
+    private String mensajeParaEnviar(boolean alAzar) {
+        return alAzar ? sorteo.siguiente(Preferencias.mensajes(this)) : Preferencias.mensajeActual(this);
+    }
+
     private void iniciarCiclo(boolean repitiendo) {
         if (enCiclo) {
             return;
         }
-        String mensaje = Preferencias.mensajeActual(this);
+        boolean delSorteo = Preferencias.alAzar(this);
+        String mensaje = mensajeParaEnviar(delSorteo);
         if (mensaje == null) {
             avisar("Primero guarda un mensaje en Mensaje Rápido.");
             if (repitiendo) {
@@ -1388,7 +1422,7 @@ public class BurbujaService extends AccessibilityService {
         cicloActual++;
         cicloEmpezoEn = SystemClock.uptimeMillis();
         actualizarTocables();
-        final Ciclo c = new Ciclo(mensaje, repitiendo, cicloActual);
+        final Ciclo c = new Ciclo(mensaje, repitiendo, cicloActual, delSorteo);
         // Si hay un lote de clics en camino, se espera a que termine para que no cierre el comentario.
         long espera = Math.max(ANTES_DEL_RECORRIDO_MS, finDelLoteEn - SystemClock.uptimeMillis() + 50);
         handler.postDelayed(new Runnable() {
@@ -1561,6 +1595,9 @@ public class BurbujaService extends AccessibilityService {
     }
 
     private void fallar(Ciclo c, String motivo) {
+        if (c.delSorteo) {
+            sorteo.devolver(c.mensaje);
+        }
         terminarCiclo();
         if (c.repitiendo && repeticion.activa()) {
             repeticion.sinCampo();

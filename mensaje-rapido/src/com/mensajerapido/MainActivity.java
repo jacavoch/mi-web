@@ -45,6 +45,8 @@ public class MainActivity extends Activity {
     private Switch interruptorBurbujas;
     private Switch interruptorAbrir;
     private Switch interruptorEscribir;
+    private Switch interruptorAzar;
+    private TextView notaMensajes;
     private SeekBar barraTamano;
     private TextView etiquetaTamano;
     private SeekBar barraVisibilidad;
@@ -94,6 +96,9 @@ public class MainActivity extends Activity {
         interruptorBurbujas.setChecked(Preferencias.burbujaVisible(this));
         interruptorAbrir.setChecked(Preferencias.pasoActivo(this, 1));
         interruptorEscribir.setChecked(Preferencias.pasoActivo(this, 2));
+        boolean azar = Preferencias.alAzar(this);
+        interruptorAzar.setChecked(azar);
+        pintarNotaMensajes(azar);
         int tamano = Preferencias.tamano(this);
         barraTamano.setProgress(tamano - Ajustes.TAMANO_MIN);
         etiquetaTamano.setText("Tamaño: " + tamano);
@@ -147,7 +152,17 @@ public class MainActivity extends Activity {
 
     private void construirMensajes(LinearLayout raiz) {
         LinearLayout mensajes = tarjeta(raiz, "2. Tus mensajes");
-        mensajes.addView(nota("Toca un mensaje para elegirlo: ese es el que se envía (✓)."));
+        interruptorAzar = interruptor(mensajes, "🎲 Enviar al azar", new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton b, boolean marcado) {
+                if (!cargando) {
+                    Preferencias.ponerAlAzar(MainActivity.this, marcado);
+                }
+                pintarNotaMensajes(marcado);
+            }
+        });
+        notaMensajes = nota("");
+        mensajes.addView(notaMensajes);
         listaMensajes = vertical();
         mensajes.addView(listaMensajes);
         mensajes.addView(botonPrincipal("+ Agregar mensaje", new View.OnClickListener() {
@@ -156,6 +171,13 @@ public class MainActivity extends Activity {
                 editarMensaje(-1);
             }
         }));
+    }
+
+    private void pintarNotaMensajes(boolean azar) {
+        notaMensajes.setText(azar
+                ? "Salen todos tus mensajes en orden al azar, sin repetir hasta que salgan todos. "
+                        + "El ✓ se usa cuando apagas el azar."
+                : "Toca un mensaje para elegirlo: ese es el que se envía (✓).");
     }
 
     private void pintarMensajes() {

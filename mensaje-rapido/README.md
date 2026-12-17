@@ -2,7 +2,7 @@
 
 App de uso personal para el celular. Escribe un mensaje guardado en el campo de texto que elijas y lo envía sola. Está pensada para los comentarios de un LIVE de TikTok: puede repetir el mensaje cada cierto tiempo y tiene botones de clic automático que tocan un punto de la pantalla una y otra vez.
 
-- **Versión:** 1.4 · Android 7.0 o más nuevo.
+- **Versión:** 1.5 · Android 7.0 o más nuevo.
 - **Descargar:** [MensajeRapido.apk](MensajeRapido.apk)
 - No usa internet ni pide otros permisos: solo el servicio de accesibilidad, que es lo que le deja escribir y tocar la pantalla.
 
@@ -23,8 +23,9 @@ Esta carpeta es independiente de la web: no se usa en ninguna página de mi-web.
 ## Usar
 
 - **Mensajes:** en la app guardas uno o varios; el que tiene ✓ es el que se envía. Ahí también eliges cada cuántos segundos se repite (de 2 a 3600).
+- **🎲 Al azar:** con el interruptor «🎲 Enviar al azar» de la app, o «🎲 Al azar» en el panel ☰, cada envío saca uno de tus mensajes guardados. Salen todos en orden al azar antes de que se repita alguno, y nunca el mismo dos veces seguidas. Si un envío falla, ese mensaje sale primero en el siguiente. Con el azar apagado se envía el ✓.
 - **Burbujas 1, 2 y 3:** arrástralas encima de «Agrega un comentario...» (1 · Abrir), del campo de texto (2 · Escribir) y del botón de enviar (3 · Enviar). Al enviar, la app toca la 1, luego la 2, escribe el mensaje y toca la 3. Si el campo ya está abierto, se salta la 1 y la 2. Tocar la burbuja 3 envía el mensaje una vez.
-- **Botón ☰:** un toque abre el panel y otro lo cierra. En el panel están ▶ ⏸ ⏹ de los mensajes y de los clics, + Clic / − Clic, el cambio de mensaje, ocultar o mostrar las burbujas, abrir la app y cerrar todo.
+- **Botón ☰:** un toque abre el panel y otro lo cierra. En el panel están ▶ ⏸ ⏹ de los mensajes y de los clics, + Clic / − Clic, el cambio de mensaje, el interruptor 🎲 Al azar, ocultar o mostrar las burbujas, abrir la app y cerrar todo.
 - **Botones de clic:** se crean con «+ Clic» y se arrastran a donde deben tocar. Todos tocan su centro a la vez, cada tantos milisegundos (mínimo 40; con menos de unos 80 ms muchas apps no cuentan los toques). Esperan mientras el panel está abierto, mientras tocas una burbuja y mientras se envía un mensaje; después siguen solos.
   - El aro del botón **parpadea en rojo** cada vez que salen toques.
   - Si se quedan quietos sin razón, en unos segundos sale un aviso que dice por qué.
@@ -50,8 +51,8 @@ sudo apt install aapt dalvik-exchange zipalign apksigner libandroid-23-java juni
 
 | Archivo o carpeta | Qué es |
 |---|---|
-| `MensajeRapido.apk` | La app lista para instalar (versión 1.4) |
-| `src/com/mensajerapido/` | El código: `BurbujaService` (burbujas, panel, envío y clics), `MainActivity` (pantalla de ajustes) y la lógica pura (`Clics`, `Recorrido`, `Repeticion`, `Ajustes`…) |
+| `MensajeRapido.apk` | La app lista para instalar (versión 1.5) |
+| `src/com/mensajerapido/` | El código: `BurbujaService` (burbujas, panel, envío y clics), `MainActivity` (pantalla de ajustes) y la lógica pura (`Sorteo`, `Clics`, `Recorrido`, `Repeticion`, `Ajustes`…) |
 | `test/` | Pruebas JUnit de la lógica pura |
 | `res/` | Íconos, textos y la configuración del servicio de accesibilidad |
 | `AndroidManifest.xml` | Paquete `com.mensajerapido`, versión y servicio |
@@ -60,6 +61,10 @@ sudo apt install aapt dalvik-exchange zipalign apksigner libandroid-23-java juni
 | `parchear_gestos.py` | Agrega al APK el permiso para tocar la pantalla (`canPerformGestures`), que el `aapt` de Ubuntu no conoce |
 | `herramientas/iconos.py` | Vuelve a dibujar los íconos: `python3 herramientas/iconos.py res vista.png` (necesita `cairocffi`) |
 | `herramientas/mutaciones.py` | Comprueba que las pruebas atrapan cambios en la lógica: `python3 herramientas/mutaciones.py .` |
+
+## Cambios de la 1.5
+
+- 🎲 **Al azar:** interruptor en la app y en el panel ☰. Cada envío saca uno de tus mensajes guardados: todos antes de repetir y nunca el mismo dos veces seguidas.
 
 ## Cambios de la 1.4
 
